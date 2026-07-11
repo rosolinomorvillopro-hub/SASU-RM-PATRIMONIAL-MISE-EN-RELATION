@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosolino MORVILLO - Mise en relation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-soft:#141414;
+    --panel:#161514;
+    --gold:#c9a24b;
+    --gold-bright:#e0c27a;
+    --gold-dim:#8a7239;
+    --white:#f7f6f3;
+    --muted:#9b968a;
+    --hairline:#2a2822;
+    --error:#e2665a;
+    --error-bg:#2a1414;
+    --font-display:'Cormorant Garamond', Georgia, serif;
+    --font-body:'Jost', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--black);
+    color:var(--white);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:680px;
+    margin:0 auto;
+    padding:40px 20px 70px;
+  }
+
+  header.brand{
+    text-align:center;
+    padding-bottom:28px;
+    margin-bottom:36px;
+    position:relative;
+  }
+
+  header.brand::after{
+    content:"";
+    display:block;
+    width:64px;
+    height:1px;
+    background:var(--gold);
+    margin:22px auto 0;
+  }
+
+  header.brand .name{
+    font-family:var(--font-display);
+    font-size:30px;
+    font-weight:600;
+    letter-spacing:1.5px;
+    color:var(--gold-bright);
+    margin:0 0 6px;
+    text-transform:uppercase;
+  }
+
+  header.brand .company{
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+
+  header.brand .coords{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:2px 0;
+    letter-spacing:0.3px;
+  }
+
+  h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:26px;
+    color:var(--white);
+    margin:0 0 16px;
+    text-align:center;
+    line-height:1.3;
+  }
+
+  .intro{
+    font-size:15px;
+    color:#cfccc3;
+    margin-bottom:8px;
+    text-align:center;
+  }
+
+  .intro p{
+    margin:0 0 12px;
+  }
+
+  .theme-list{
+    list-style:none;
+    margin:0 0 30px;
+    padding:0;
+    font-size:15px;
+    color:var(--white);
+    text-align:center;
+  }
+
+  .theme-list li{
+    margin-bottom:9px;
+    position:relative;
+    padding-left:0;
+  }
+
+  .theme-list li::before{
+    content:"—";
+    color:var(--gold);
+    margin-right:8px;
+  }
+
+  section.card{
+    background:var(--panel);
+    border:1px solid var(--hairline);
+    border-radius:2px;
+    padding:26px 22px;
+    margin-bottom:22px;
+    position:relative;
+  }
+
+  section.card h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.5px;
+    color:var(--gold-bright);
+    margin:0 0 20px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--hairline);
+  }
+
+  .reco-block{
+    border-top:1px solid var(--hairline);
+    padding-top:20px;
+    margin-top:20px;
+  }
+
+  .reco-block:first-of-type{
+    border-top:none;
+    padding-top:0;
+    margin-top:0;
+  }
+
+  .reco-title{
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+  }
+
+  .field{
+    margin-bottom:16px;
+  }
+
+  .field label{
+    display:block;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:7px;
+  }
+
+  .field .required{
+    color:var(--gold);
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field textarea{
+    width:100%;
+    padding:11px 13px;
+    font-size:16px; /* anti-zoom iOS */
+    border:1px solid var(--hairline);
+    border-radius:2px;
+    background:var(--black-soft);
+    color:var(--white);
+    font-family:var(--font-body);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder{
+    color:#5c584c;
+  }
+
+  .field input:focus,
+  .field textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold);
+  }
+
+  .field textarea{
+    resize:vertical;
+    min-height:70px;
+  }
+
+  .row-2{
+    display:flex;
+    gap:14px;
+  }
+
+  .row-2 .field{
+    flex:1;
+    min-width:0;
+  }
+
+  .contact-hint{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:-8px;
+    margin-bottom:16px;
+    font-style:italic;
+  }
+
+  .submitter-card{
+    background:var(--black-soft);
+  }
+
+  button.submit-btn{
+    display:block;
+    width:100%;
+    padding:16px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--black);
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    border:none;
+    border-radius:2px;
+    cursor:pointer;
+    font-family:var(--font-body);
+    transition:opacity 0.15s ease;
+  }
+
+  button.submit-btn:hover{
+    opacity:0.88;
+  }
+
+  button.submit-btn:active{
+    opacity:0.75;
+  }
+
+  #form-error{
+    display:none;
+    background:var(--error-bg);
+    border:1px solid var(--error);
+    color:#f3b8b1;
+    font-size:14px;
+    padding:14px 16px;
+    border-radius:2px;
+    margin-bottom:20px;
+  }
+
+  footer.legal{
+    font-size:11.5px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:38px;
+    padding-top:20px;
+    border-top:1px solid var(--hairline);
+    letter-spacing:0.3px;
+  }
+
+  /* Mobile : champs en colonne */
+  @media (max-width:520px){
+    .row-2{
+      flex-direction:column;
+      gap:0;
+    }
+    header.brand .name{
+      font-size:25px;
+    }
+    h1{
+      font-size:22px;
+    }
+    section.card{
+      padding:20px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="brand">
+    <p class="name">Rosolino MORVILLO</p>
+    <p class="company">SASU RM PATRIMONIAL — Conseils &amp; Assurances</p>
+    <p class="coords">66 rue Gambetta, 92150 Suresnes</p>
+    <p class="coords">Rmorvillo@rm-patrimonial.com — 07.60.03.30.07</p>
+  </header>
+
+  <h1>Vous connaissez peut-être quelqu'un que je pourrais aider</h1>
+  <div class="intro">
+    <p>Suite à notre rendez-vous, si vous pensez à des proches, collègues ou membres de votre famille qui souhaitent :</p>
+  </div>
+  <ul class="theme-list">
+    <li>Payer moins d'impôt</li>
+    <li>Préparer leur retraite</li>
+    <li>Sécuriser financièrement leur famille</li>
+    <li>Ou simplement faire mieux que le Livret A</li>
+  </ul>
+  <div class="intro">
+    <p>N'hésitez pas à me mettre en relation avec eux via le formulaire ci-dessous. Vous pouvez me recommander jusqu'à 3 personnes.</p>
+  </div>
+
+  <div id="form-error">Merci d'indiquer au moins un moyen de contact (e-mail ou téléphone) pour chaque personne recommandée renseignée.</div>
+
+  <form id="reco-form">
+
+    <section class="card submitter-card">
+      <h2>Vos informations</h2>
+      <div class="row-2">
+        <div class="field">
+          <label for="sub-prenom">Votre prénom <span class="required">*</span></label>
+          <input type="text" id="sub-prenom" required>
+        </div>
+        <div class="field">
+          <label for="sub-nom">Votre nom <span class="required">*</span></label>
+          <input type="text" id="sub-nom" required>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Personnes recommandées</h2>
+
+      <div class="reco-block">
+        <p class="reco-title">Personne recommandée n°1</p>
+        <div class="row-2">
+          <div class="field">
+            <label for="r1-prenom">Prénom</label>
+            <input type="text" id="r1-prenom">
+          </div>
+          <div class="field">
+            <label for="r1-nom">Nom</label>
+            <input type="text" id="r1-nom">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="r1-email">E-mail</label>
+            <input type="email" id="r1-email">
+          </div>
+          <div class="field">
+            <label for="r1-tel">Téléphone</label>
+            <input type="tel" id="r1-tel">
+          </div>
+        </div>
+        <p class="contact-hint">Au moins l'e-mail ou le téléphone est nécessaire.</p>
+        <div class="field">
+          <label for="r1-desc">Description libre (contexte, besoin, etc.)</label>
+          <textarea id="r1-desc"></textarea>
+        </div>
+      </div>
+
+      <div class="reco-block">
+        <p class="reco-title">Personne recommandée n°2 (facultatif)</p>
+        <div class="row-2">
+          <div class="field">
+            <label for="r2-prenom">Prénom</label>
+            <input type="text" id="r2-prenom">
+          </div>
+          <div class="field">
+            <label for="r2-nom">Nom</label>
+            <input type="text" id="r2-nom">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="r2-email">E-mail</label>
+            <input type="email" id="r2-email">
+          </div>
+          <div class="field">
+            <label for="r2-tel">Téléphone</label>
+            <input type="tel" id="r2-tel">
+          </div>
+        </div>
+        <p class="contact-hint">Au moins l'e-mail ou le téléphone est nécessaire.</p>
+        <div class="field">
+          <label for="r2-desc">Description libre (contexte, besoin, etc.)</label>
+          <textarea id="r2-desc"></textarea>
+        </div>
+      </div>
+
+      <div class="reco-block">
+        <p class="reco-title">Personne recommandée n°3 (facultatif)</p>
+        <div class="row-2">
+          <div class="field">
+            <label for="r3-prenom">Prénom</label>
+            <input type="text" id="r3-prenom">
+          </div>
+          <div class="field">
+            <label for="r3-nom">Nom</label>
+            <input type="text" id="r3-nom">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="r3-email">E-mail</label>
+            <input type="email" id="r3-email">
+          </div>
+          <div class="field">
+            <label for="r3-tel">Téléphone</label>
+            <input type="tel" id="r3-tel">
+          </div>
+        </div>
+        <p class="contact-hint">Au moins l'e-mail ou le téléphone est nécessaire.</p>
+        <div class="field">
+          <label for="r3-desc">Description libre (contexte, besoin, etc.)</label>
+          <textarea id="r3-desc"></textarea>
+        </div>
+      </div>
+
+    </section>
+
+    <button type="submit" class="submit-btn">Envoyer la mise en relation</button>
+  </form>
+
+  <footer class="legal">
+    SASU RM PATRIMONIAL — Conseils &amp; Assurances — 66 rue Gambetta, 92150 Suresnes<br>
+    RM PATRIMONIAL – MISE EN RELATION
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('reco-form');
+  var errorBox = document.getElementById('form-error');
+  var DEST_EMAIL = "Rmorvillo@rm-patrimonial.com";
+
+  function val(id){
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+
+  function hasAnyValue(reco){
+    return reco.prenom || reco.nom || reco.email || reco.tel || reco.desc;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    errorBox.style.display = 'none';
+
+    var subPrenom = val('sub-prenom');
+    var subNom = val('sub-nom');
+
+    var recos = [];
+    for (var i = 1; i <= 3; i++){
+      var r = {
+        prenom: val('r' + i + '-prenom'),
+        nom: val('r' + i + '-nom'),
+        email: val('r' + i + '-email'),
+        tel: val('r' + i + '-tel'),
+        desc: val('r' + i + '-desc')
+      };
+      recos.push(r);
+    }
+
+    // Vérification : pour chaque recommandation partiellement remplie, au moins email ou tel doit être renseigné
+    for (var j = 0; j < recos.length; j++){
+      var reco = recos[j];
+      if (hasAnyValue(reco) && !reco.email && !reco.tel){
+        errorBox.style.display = 'block';
+        errorBox.scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+      }
+    }
+
+    // Construction du corps du mail
+    var lines = [];
+    lines.push("Nouvelle mise en relation - Campagne : RM PATRIMONIAL – MISE EN RELATION");
+    lines.push("");
+    lines.push("Recommandé(e) par : " + subPrenom + " " + subNom);
+    lines.push("");
+
+    var count = 0;
+    for (var k = 0; k < recos.length; k++){
+      var rr = recos[k];
+      if (hasAnyValue(rr)){
+        count++;
+        lines.push("--- Personne recommandée n°" + count + " ---");
+        lines.push("Nom / Prénom : " + (rr.prenom || "-") + " " + (rr.nom || "-"));
+        lines.push("E-mail : " + (rr.email || "-"));
+        lines.push("Téléphone : " + (rr.tel || "-"));
+        lines.push("Description : " + (rr.desc || "-"));
+        lines.push("");
+      }
+    }
+
+    if (count === 0){
+      errorBox.textContent = "Merci d'indiquer au moins une personne recommandée avant l'envoi.";
+      errorBox.style.display = 'block';
+      errorBox.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    var subject = "Mise en relation - " + subPrenom + " " + subNom;
+    var body = lines.join("\n");
+
+    var mailtoUrl = "mailto:" + encodeURIComponent(DEST_EMAIL) +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailtoUrl;
+  });
+})();
+</script>
+
+</body>
+</html>
